@@ -8,10 +8,12 @@ const MenuItem = require('./models/MenuItem');
 
 const PORT = process.env.PORT || 5000;
 
+// JWT secrets: use the env values; if missing (quick demo deploy), generate
+// random ones. Users just need to log in again after a restart.
 ['JWT_ACCESS_SECRET', 'JWT_REFRESH_SECRET'].forEach((k) => {
   if (!process.env[k]) {
-    console.error(`Missing env variable ${k} (see .env.example)`);
-    process.exit(1);
+    process.env[k] = require('crypto').randomBytes(32).toString('hex');
+    console.warn(`${k} not set – using a random secret for this run`);
   }
 });
 
