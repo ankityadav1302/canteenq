@@ -1,0 +1,25 @@
+# Render Blueprint – one web service serves the API, Socket.IO and the built React app.
+# Render → New → Blueprint → pick this repo, then paste your MongoDB Atlas URI for MONGO_URI.
+services:
+  - type: web
+    name: canteenq
+    runtime: node
+    plan: free
+    buildCommand: npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: MONGO_URI
+        sync: false
+      - key: JWT_ACCESS_SECRET
+        generateValue: true
+      - key: JWT_REFRESH_SECRET
+        generateValue: true
+      - key: ACCESS_TOKEN_EXPIRES
+        value: 15m
+      - key: REFRESH_TOKEN_EXPIRES
+        value: 7d
+      - key: SEED_DEMO
+        value: "true"
+      - key: NODE_VERSION
+        value: "20"

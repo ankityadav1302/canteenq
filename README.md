@@ -50,7 +50,22 @@ Demo accounts (from the seed):
 
 Tip: open the student and staff accounts in two different browsers (or a normal + incognito window) to watch the token status update live.
 
-**Production:** `cd client && npm run build`, then `cd server && npm start` – Express serves `client/dist` too.
+**Production:** `npm run build` then `npm start` from the repo root – Express serves `client/dist` too.
+
+## Deploy (free: MongoDB Atlas + Render)
+
+The app deploys as **one Render web service**: Express serves the API, Socket.IO and the built React app from the same URL.
+(Vercel/Netlify serverless functions can't hold Socket.IO connections, so use Render.)
+
+1. **MongoDB Atlas** – create a free M0 cluster at https://cloud.mongodb.com → *Database Access*: add a user and password →
+   *Network Access*: add `0.0.0.0/0` → *Connect → Drivers*: copy the URI and add the database name, e.g.
+   `mongodb+srv://USER:PASS@cluster0.xxxxx.mongodb.net/canteenq?retryWrites=true&w=majority`
+2. **Render** – https://dashboard.render.com → *New → Blueprint* → connect this GitHub repo. Render reads `render.yaml`,
+   generates both JWT secrets and asks for `MONGO_URI`: paste the Atlas URI → *Apply*.
+3. Wait for the build (~3–5 min). Your app is live at `https://canteenq-xxxx.onrender.com`.
+   With `SEED_DEMO=true`, the demo accounts above are created automatically on the first start (only when the DB is empty).
+
+Free Render services sleep after 15 minutes idle; the first request afterwards takes ~50 seconds to wake up.
 
 ## API
 

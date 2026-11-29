@@ -3,6 +3,8 @@ const http = require('http');
 const app = require('./app');
 const connectDB = require('./config/db');
 const { initSocket } = require('./socket');
+const User = require('./models/User');
+const MenuItem = require('./models/MenuItem');
 
 const PORT = process.env.PORT || 5000;
 
@@ -16,6 +18,16 @@ const PORT = process.env.PORT || 5000;
 (async () => {
   try {
     await connectDB(process.env.MONGO_URI);
+
+    // On a fresh deployment, SEED_DEMO=true adds the demo accounts and menu
+    // (only when the database has no users, so real data is never touched)
+    if (process.env.SEED_DEMO === 'true' && (await User.estimatedDocumentCount()) === 0) {
+      const { users, menu } = require('./demoData');
+      for (const u of users) await User.create(u);
+      await MenuItem.insertMany(menu);
+      console.log('Empty database – demo users and menu seeded');
+    }
+
     const server = http.createServer(app);
     initSocket(server);
     server.listen(PORT, () => console.log(`CanteenQ API running on http://localhost:${PORT}`));
