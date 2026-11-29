@@ -1,0 +1,12 @@
+{
+  "name": "CanteenQ (MERN)",
+  "dockerComposeFile": "docker-compose.yml",
+  "service": "app",
+  "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}",
+  "postCreateCommand": "bash .devcontainer/setup.sh",
+  "postStartCommand": "bash .devcontainer/start.sh",
+  "forwardPorts": [5000],
+  "portsAttributes": {
+    "5000": { "label": "CanteenQ", "onAutoForward": "openBrowser" }
+  }
+}

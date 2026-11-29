@@ -52,6 +52,20 @@ Tip: open the student and staff accounts in two different browsers (or a normal 
 
 **Production:** `npm run build` then `npm start` from the repo root – Express serves `client/dist` too.
 
+## Run live on GitHub Codespaces (one click)
+
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/ankityadav1302/canteenq?quickstart=1)
+
+1. Click the button above (or **Code → Codespaces → Create codespace on main**).
+2. Wait 2–4 minutes on the first start. MongoDB, the backend and the React app are set up automatically
+   (`.devcontainer/`), and the demo accounts are created.
+3. Open the **Ports** tab → port **5000 (CanteenQ)** → click the globe icon to open the app.
+   To share the link with others: right-click port 5000 → **Port Visibility → Public**.
+
+The link looks like `https://<codespace-name>-5000.app.github.dev` and works only while the Codespace is running.
+Codespaces stop after 30 minutes idle; reopen it from https://github.com/codespaces and the app starts again
+(same link, data kept). If the app isn't up, run `bash .devcontainer/start.sh` in the terminal.
+
 ## Deploy (free: MongoDB Atlas + Render)
 
 The app deploys as **one Render web service**: Express serves the API, Socket.IO and the built React app from the same URL.
