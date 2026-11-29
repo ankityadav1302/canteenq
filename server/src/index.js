@@ -8,7 +8,7 @@ const MenuItem = require('./models/MenuItem');
 
 const PORT = process.env.PORT || 5000;
 
-['MONGO_URI', 'JWT_ACCESS_SECRET', 'JWT_REFRESH_SECRET'].forEach((k) => {
+['JWT_ACCESS_SECRET', 'JWT_REFRESH_SECRET'].forEach((k) => {
   if (!process.env[k]) {
     console.error(`Missing env variable ${k} (see .env.example)`);
     process.exit(1);
@@ -17,7 +17,17 @@ const PORT = process.env.PORT || 5000;
 
 (async () => {
   try {
-    await connectDB(process.env.MONGO_URI);
+    let mongoUri = process.env.MONGO_URI;
+    if (!mongoUri) {
+      // No external database configured (e.g. a quick demo deploy):
+      // start an embedded MongoDB. Data is lost when the server restarts.
+      const { MongoMemoryServer } = require('mongodb-memory-server');
+      const mem = await MongoMemoryServer.create();
+      mongoUri = mem.getUri('canteenq');
+      process.env.SEED_DEMO = 'true';
+      console.log('MONGO_URI not set – using embedded MongoDB (data resets on restart)');
+    }
+    await connectDB(mongoUri);
 
     // On a fresh deployment, SEED_DEMO=true adds the demo accounts and menu
     // (only when the database has no users, so real data is never touched)

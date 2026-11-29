@@ -79,6 +79,8 @@ The app deploys as **one Render web service**: Express serves the API, Socket.IO
 3. Wait for the build (~3–5 min). Your app is live at `https://canteenq-xxxx.onrender.com`.
    With `SEED_DEMO=true`, the demo accounts above are created automatically on the first start (only when the DB is empty).
 
+No Atlas yet? Leave `MONGO_URI` empty: the server then starts an embedded MongoDB (`mongodb-memory-server`) with the demo data – fine for a demo, but data resets whenever the service restarts.
+
 Free Render services sleep after 15 minutes idle; the first request afterwards takes ~50 seconds to wake up.
 
 ## API
